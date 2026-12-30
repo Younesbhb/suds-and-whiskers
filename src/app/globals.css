@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-plum: var(--plum);
+  --color-ink: var(--ink);
+  --color-rose: var(--rose);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+}
+
+:root {
+  --plum: #5c2a4e;
+  --ink: #2a1a26;
+  --rose: #f2a3bb;
+  --paper: #fbf7f5;
+  --mist: #f4ebf0;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--plum);
+  --primary-foreground: var(--paper);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--plum);
+  --muted: var(--mist);
+  --muted-foreground: #6c5564;
+  --accent: var(--mist);
+  --accent-foreground: var(--plum);
+  --destructive: #b3261e;
+  --border: #e5d4de;
+  --input: #e5d4de;
+  --ring: var(--plum);
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Smooth scrolling only starts once something in the page has focus. Applied on
+     load, it turned the browser's "go back to where you were" into an animation
+     from the top. Anchor links are always clicked first, so they stay smooth. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: var(--rose);
+    color: var(--ink);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+}
+
+@keyframes ripple-expand {
+  from {
+    transform: scale(0);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  animation: ripple-expand 0.65s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+
+html:has([data-slot="sheet-content"]) {
+  overflow: hidden;
+}
+
+body:has([data-slot="sheet-content"]) [data-slot="call-bar"] {
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+}
