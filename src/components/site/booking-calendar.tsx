@@ -223,6 +223,15 @@ export function BookingCalendar({
     });
   };
 
+  // Closing the pet form shortens the page, which would leave the visitor below
+  // the booking. Called in the same click, so the jump is never seen.
+  const keepPetsInView = () => {
+    const root = rootRef.current;
+    if (root && root.getBoundingClientRect().top < 0) {
+      root.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  };
+
   const goToStep = (next: number) => {
     setDirection(next >= step ? "forward" : "back");
     setStep(next);
@@ -255,6 +264,7 @@ export function BookingCalendar({
     setEditingPetId(null);
     setShowPetForm(false);
     setBreedOpen(false);
+    keepPetsInView();
   };
 
   const removePet = (pet: Pet) => {
@@ -265,6 +275,7 @@ export function BookingCalendar({
       setEditingPetId(null);
       setShowPetForm(next.length === 0);
       setPetFormAnimates(true);
+      keepPetsInView();
     }
   };
 
@@ -314,6 +325,11 @@ export function BookingCalendar({
     setConfirmedIds(confirmedIds.filter((id) => id !== activePet.id));
   };
 
+  const showPet = (id: number) => {
+    setActivePetId(id);
+    scrollToTop();
+  };
+
   const confirmActivePet = () => {
     if (!activePet || activePet.services.length === 0) return;
     const ids = confirmedIds.includes(activePet.id)
@@ -322,7 +338,7 @@ export function BookingCalendar({
     setConfirmedIds(ids);
     const nextPet = pets.find((pet) => !ids.includes(pet.id));
     if (nextPet) {
-      setActivePetId(nextPet.id);
+      showPet(nextPet.id);
     } else {
       goToStep(2);
     }
@@ -677,7 +693,10 @@ export function BookingCalendar({
                   size="lg"
                   className="h-14 w-full sm:flex-1"
                   disabled={!draftReady}
-                  onClick={commitDraft}
+                  onClick={() => {
+                    commitDraft();
+                    keepPetsInView();
+                  }}
                 >
                   {editingPetId !== null ? (
                     <>
@@ -930,7 +949,7 @@ export function BookingCalendar({
                   const nextPet = pets.find(
                     (pet) => !confirmedIds.includes(pet.id)
                   );
-                  if (nextPet) setActivePetId(nextPet.id);
+                  if (nextPet) showPet(nextPet.id);
                 }}
               >
                 {t.nextPet} <ArrowRight />
