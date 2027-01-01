@@ -15,7 +15,7 @@ export function BookingCard({
   lang: Lang;
   booking: Booking;
 }) {
-  const { admin: t, services, periods } = getContent(lang);
+  const { admin: t, booking: words, services, periods } = getContent(lang);
   const locale = dateLocales[lang];
   const day = new Intl.DateTimeFormat(locale, {
     weekday: "long",
@@ -72,7 +72,11 @@ export function BookingCard({
         {booking.pets.map((pet, index) => {
           const Icon = pet.species === "dog" ? Dog : Cat;
           const breed = breedName(pet.species, pet.breed, lang);
-          const details = [breed, `${pet.weight} ${pet.weightUnit}`]
+          const details = [
+            words[pet.species],
+            breed,
+            `${pet.weight} ${pet.weightUnit}`,
+          ]
             .filter(Boolean)
             .join(", ");
           return (

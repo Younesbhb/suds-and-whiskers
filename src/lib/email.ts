@@ -20,12 +20,15 @@ export async function sendNewBookingEmail(booking: NewBooking): Promise<void> {
     return;
   }
 
-  const { services, periods } = getContent("en");
+  const { booking: words, services, periods } = getContent("en");
   const period = periods[booking.period];
   const day = dayFormatter.format(isoToDate(booking.day));
   const pets = booking.pets.map((pet) => {
-    const breed = breedName(pet.species, pet.breed, "en") || pet.species;
-    const details = [breed, `${pet.weight} ${pet.weightUnit}`];
+    const details = [
+      words[pet.species],
+      breedName(pet.species, pet.breed, "en"),
+      `${pet.weight} ${pet.weightUnit}`,
+    ].filter(Boolean);
     const wanted = pet.services.map((slug) => services[slug].name);
     return `- ${pet.name} (${details.join(", ")}): ${wanted.join(" + ")}`;
   });

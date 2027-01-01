@@ -1173,7 +1173,7 @@ export function BookingCalendar({
                 <li key={pet.id} className="text-[15px]">
                   <span className="font-semibold">{pet.name}</span>{" "}
                   <span className="text-muted-foreground">
-                    ({petDetails(pet)}) · {serviceNames(pet)}
+                    ({t[pet.species]}, {petDetails(pet)}) · {serviceNames(pet)}
                   </span>
                 </li>
               ))}
