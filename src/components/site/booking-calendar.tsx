@@ -709,7 +709,13 @@ export function BookingCalendar({
                   )}
                 </Button>
                 {editingPetId !== null && (
-                  <Button type="button" variant="ghost" onClick={cancelEditing}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    className="h-14"
+                    onClick={cancelEditing}
+                  >
                     {t.cancel}
                   </Button>
                 )}
@@ -912,9 +918,10 @@ export function BookingCalendar({
             })}
           </div>
 
-          <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap-reverse sm:items-center sm:justify-between">
             <Button
-              variant="ghost"
+              variant="outline"
+              size="lg"
               className="w-full sm:w-auto"
               onClick={() => goToStep(0)}
             >
@@ -1097,7 +1104,8 @@ export function BookingCalendar({
 
               <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <Button
-                  variant="ghost"
+                  variant="outline"
+                  size="lg"
                   className="w-full sm:w-auto"
                   onClick={() => goToStep(1)}
                 >
@@ -1127,7 +1135,7 @@ export function BookingCalendar({
           className={cn(stepAnimation, "space-y-6")}
         >
           <div className="rounded-2xl bg-mist/60 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <p className="font-bold">
                 {format.day(selectedDay.iso)} · {periods[periodId].label} (
                 {periods[periodId].hint})
@@ -1135,11 +1143,11 @@ export function BookingCalendar({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-11"
+                size="icon"
+                aria-label={t.editDay}
                 onClick={() => goToStep(2)}
               >
-                <Pencil /> {t.edit}
+                <Pencil className="size-4" />
               </Button>
             </div>
             <ul className="mt-3 space-y-1">

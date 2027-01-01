@@ -548,7 +548,6 @@ export const en = {
 
     petsTitle: "Who is the appointment for?",
     petsLead: "Add up to {max} pets.",
-    edit: "Edit",
     editPet: "Edit {name}",
     removePet: "Remove {name}",
     petName: "Name *",
@@ -589,6 +588,7 @@ export const en = {
     periodHint:
       "We always confirm the exact time with you by phone. You're just telling us what you prefer.",
     backToServices: "Edit services",
+    editDay: "Edit day and time",
 
     yourName: "Your name *",
     yourNamePlaceholder: "Julie Tremblay",

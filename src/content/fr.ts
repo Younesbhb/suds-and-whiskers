@@ -554,7 +554,6 @@ export const fr: Content = {
 
     petsTitle: "Pour qui est le rendez-vous ?",
     petsLead: "Ajoutez jusqu'à {max} animaux.",
-    edit: "Modifier",
     editPet: "Modifier {name}",
     removePet: "Retirer {name}",
     petName: "Son nom *",
@@ -596,6 +595,7 @@ export const fr: Content = {
     periodHint:
       "L'heure exacte est toujours confirmée avec vous par téléphone. Vous indiquez simplement votre préférence.",
     backToServices: "Modifier les services",
+    editDay: "Modifier le jour et le moment",
 
     yourName: "Votre nom *",
     yourNamePlaceholder: "Julie Tremblay",
