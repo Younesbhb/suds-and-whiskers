@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { getContent } from "@/content";
+import { breedName } from "@/content/breeds";
 import { business, siteUrl } from "@/content/business";
 import { isoToDate } from "@/lib/booking-rules";
 import type { NewBooking } from "@/lib/booking-schema";
@@ -23,7 +24,8 @@ export async function sendNewBookingEmail(booking: NewBooking): Promise<void> {
   const period = periods[booking.period];
   const day = dayFormatter.format(isoToDate(booking.day));
   const pets = booking.pets.map((pet) => {
-    const details = [pet.breed || pet.species, `${pet.weight} ${pet.weightUnit}`];
+    const breed = breedName(pet.species, pet.breed, "en") || pet.species;
+    const details = [breed, `${pet.weight} ${pet.weightUnit}`];
     const wanted = pet.services.map((slug) => services[slug].name);
     return `- ${pet.name} (${details.join(", ")}): ${wanted.join(" + ")}`;
   });

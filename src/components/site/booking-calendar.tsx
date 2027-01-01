@@ -45,7 +45,7 @@ import {
   weightPattern,
   type PeriodId,
 } from "@/lib/booking-rules";
-import { fill } from "@/lib/format";
+import { fill, normalize } from "@/lib/format";
 import { dateLocales, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -60,14 +60,6 @@ type PetDraft = {
 };
 
 type Pet = PetDraft & { id: number; services: ServiceSlug[] };
-
-function normalize(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase()
-    .trim();
-}
 
 function petDetails(pet: Pet): string {
   return [pet.breed, `${pet.weight} ${pet.weightUnit}`]
@@ -415,8 +407,10 @@ export function BookingCalendar({
 
   return (
     <div ref={rootRef} className="min-w-0 scroll-mt-24">
+      {/* pt-0.5 keeps the enlarged circle inside this box. iPhone Safari doesn't
+          erase the part that sticks out when the success screen replaces it. */}
       <ol
-        className="flex items-center justify-center gap-2.5"
+        className="flex items-center justify-center gap-2.5 pt-0.5"
         aria-label={t.stepsLabel}
       >
         {t.steps.map((label, index) => {

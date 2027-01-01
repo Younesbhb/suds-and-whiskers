@@ -2,6 +2,7 @@ import { CalendarDays, Cat, Check, Dog, Phone, Undo2, X } from "lucide-react";
 import { setStatus } from "@/actions/admin";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { getContent } from "@/content";
+import { breedName } from "@/content/breeds";
 import { isoToDate } from "@/lib/booking-rules";
 import type { Booking } from "@/lib/bookings";
 import { fill } from "@/lib/format";
@@ -33,7 +34,7 @@ export function BookingCard({
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0">
           <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold break-words">
             {booking.customerName}
@@ -51,7 +52,7 @@ export function BookingCard({
             {booking.phone}
           </a>
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground sm:shrink-0">
           {fill(t.received, { date: received })}
         </p>
       </div>
@@ -68,7 +69,8 @@ export function BookingCard({
       <ul className="mt-4 space-y-2">
         {booking.pets.map((pet, index) => {
           const Icon = pet.species === "dog" ? Dog : Cat;
-          const details = [pet.breed, `${pet.weight} ${pet.weightUnit}`]
+          const breed = breedName(pet.species, pet.breed, lang);
+          const details = [breed, `${pet.weight} ${pet.weightUnit}`]
             .filter(Boolean)
             .join(", ");
           return (

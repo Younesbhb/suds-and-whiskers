@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { VariantProps } from "class-variance-authority";
 import { CalendarCheck, Phone } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -101,6 +102,9 @@ export function StickyCallBar({
   bookLabel: string;
   bookHref: string;
 }) {
+  // On the booking page it would cover the form and compete with its buttons.
+  if (usePathname() === bookHref) return null;
+
   return (
     <>
       <div aria-hidden className="h-[84px] md:hidden" />

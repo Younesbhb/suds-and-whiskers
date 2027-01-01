@@ -6,7 +6,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { buttonVariants } from "@/components/ui/button";
 import { getContent, getServices } from "@/content";
-import { breeds } from "@/content/breeds";
+import { getBreeds } from "@/content/breeds";
 import { business } from "@/content/business";
 import { getLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/pages";
@@ -34,7 +34,7 @@ export default async function BookPage({ params }: PageProps<"/[lang]/book">) {
           t={content.booking}
           periods={content.periods}
           services={getServices(lang)}
-          breeds={breeds[lang]}
+          breeds={getBreeds(lang)}
         />
 
         <aside className="space-y-8 lg:pt-2">
