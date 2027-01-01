@@ -2,6 +2,8 @@
 
 A bilingual website (English and French) for a fictional pet grooming salon in Montreal, with a working online booking flow and a private page where the owner accepts or declines requests.
 
+**Live site:** https://suds-and-whiskers.vercel.app
+
 The salon, address, phone number, prices and reviews are invented. This is a personal project.
 
 ## Features
