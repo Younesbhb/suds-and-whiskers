@@ -608,8 +608,7 @@ export const en = {
     },
 
     doneTitle: "Request sent!",
-    doneText:
-      "{day} ({period}), for {pets}. In real life, Nora would now call you to confirm the exact time and price.",
+    doneText: "{day} ({period}), for {pets}.",
     backHome: "Back to home",
     seeAsOwner: "See it as the owner",
     seeAsOwnerHint:

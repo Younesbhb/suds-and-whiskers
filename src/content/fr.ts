@@ -618,8 +618,7 @@ export const fr: Content = {
     },
 
     doneTitle: "Demande envoyée !",
-    doneText:
-      "{day} ({period}), pour {pets}. Dans la vraie vie, Nora vous appellerait maintenant pour confirmer l'heure exacte et le prix.",
+    doneText: "{day} ({period}), pour {pets}.",
     backHome: "Retour à l'accueil",
     seeAsOwner: "Voir côté propriétaire",
     seeAsOwnerHint:

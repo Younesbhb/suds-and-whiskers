@@ -29,12 +29,14 @@ export function BookingCard({
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/Toronto",
-  }).format(booking.createdAt);
+  })
+    .format(booking.createdAt)
+    .replace(/\s/g, "\u00a0");
   const period = periods[booking.period];
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 md:p-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="flex items-start justify-between gap-3 sm:gap-6">
         <div className="min-w-0">
           <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold break-words">
             {booking.customerName}
@@ -52,7 +54,7 @@ export function BookingCard({
             {booking.phone}
           </a>
         </div>
-        <p className="text-sm text-muted-foreground sm:shrink-0">
+        <p className="w-min shrink-0 pt-1 text-right text-sm text-muted-foreground sm:w-auto">
           {fill(t.received, { date: received })}
         </p>
       </div>
