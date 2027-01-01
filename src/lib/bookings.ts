@@ -77,7 +77,7 @@ export async function listBookings(session: Session): Promise<Booking[]> {
       created_at as "createdAt"
     from bookings
     where ${visibleTo(session)}
-    order by bookings.day, created_at
+    order by is_sample, bookings.day, created_at
     limit 200
   `;
 }
