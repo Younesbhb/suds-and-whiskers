@@ -1,3 +1,4 @@
+import type { Species } from "@/content/breeds";
 import { serviceData, serviceSlugs, type ServiceSlug } from "@/content/business";
 import { en, type Content } from "@/content/en";
 import { fr } from "@/content/fr";
@@ -14,6 +15,7 @@ export type Service = Content["services"][ServiceSlug] & {
   slug: ServiceSlug;
   image: string;
   priceFrom: string;
+  species: readonly Species[];
 };
 
 export function getServices(lang: Lang): Service[] {
@@ -21,6 +23,7 @@ export function getServices(lang: Lang): Service[] {
     slug,
     image: serviceData[slug].image,
     priceFrom: formatPrice(lang, serviceData[slug].priceFrom),
+    species: serviceData[slug].species,
     ...contents[lang].services[slug],
   }));
 }

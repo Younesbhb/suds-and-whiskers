@@ -116,18 +116,12 @@ export function BookingCalendar({
   breeds: Record<Species, string[]>;
 }) {
   const format = useMemo(() => getFormatters(lang), [lang]);
-  const emptyDraft: PetDraft = {
-    species: "dog",
-    name: "",
-    breed: "",
-    weight: "",
-    weightUnit: lang === "fr" ? "kg" : "lb",
-  };
 
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<"forward" | "back" | null>(null);
   const [pets, setPets] = useState<Pet[]>([]);
-  const [draft, setDraft] = useState<PetDraft>(emptyDraft);
+  // Null until the visitor types or edits something.
+  const [startedDraft, setDraft] = useState<PetDraft | null>(null);
   const [editingPetId, setEditingPetId] = useState<number | null>(null);
   const [breedOpen, setBreedOpen] = useState(false);
   const [showPetForm, setShowPetForm] = useState(true);
@@ -160,9 +154,17 @@ export function BookingCalendar({
     () => new URLSearchParams(window.location.search).get("service"),
     () => null
   );
-  const preselectedSlug =
-    (!preselectUsed && services.find((item) => item.slug === urlSlug)?.slug) ||
-    null;
+  const preselected = preselectUsed
+    ? undefined
+    : services.find((item) => item.slug === urlSlug);
+  const draft: PetDraft = startedDraft ?? {
+    species: preselected?.species[0] ?? "dog",
+    name: "",
+    breed: "",
+    weight: "",
+    weightUnit: lang === "fr" ? "kg" : "lb",
+  };
+
   const days = useMemo(
     () => (hydrated ? bookingDays(todayInMontreal()) : null),
     [hydrated]
@@ -260,7 +262,7 @@ export function BookingCalendar({
   };
 
   const cancelEditing = () => {
-    setDraft(emptyDraft);
+    setDraft(null);
     setEditingPetId(null);
     setShowPetForm(false);
     setBreedOpen(false);
@@ -271,13 +273,16 @@ export function BookingCalendar({
     const next = pets.filter((item) => item.id !== pet.id);
     setPets(next);
     if (editingPetId === pet.id) {
-      setDraft(emptyDraft);
+      setDraft(null);
       setEditingPetId(null);
       setShowPetForm(next.length === 0);
       setPetFormAnimates(true);
       keepPetsInView();
     }
   };
+
+  const servicesFor = (species: Species) =>
+    services.filter((service) => service.species.includes(species));
 
   const commitDraft = (): Pet[] => {
     if (!draftReady) return pets;
@@ -291,17 +296,30 @@ export function BookingCalendar({
     let next: Pet[];
     if (editingPetId !== null) {
       next = pets.map((pet) =>
-        pet.id === editingPetId ? { ...pet, ...fields } : pet
+        pet.id === editingPetId
+          ? {
+              ...pet,
+              ...fields,
+              services: pet.services.filter((slug) =>
+                servicesFor(fields.species).some((item) => item.slug === slug)
+              ),
+            }
+          : pet
       );
+      if (fields.species !== editingPet?.species) {
+        setConfirmedIds(confirmedIds.filter((id) => id !== editingPetId));
+      }
     } else {
       if (pets.length >= MAX_PETS) return pets;
-      const preselected =
-        pets.length === 0 && preselectedSlug ? [preselectedSlug] : [];
-      next = [...pets, { id: Date.now(), services: preselected, ...fields }];
-      if (preselectedSlug) setPreselectUsed(true);
+      const chosen =
+        pets.length === 0 && preselected?.species.includes(fields.species)
+          ? [preselected.slug]
+          : [];
+      next = [...pets, { id: Date.now(), services: chosen, ...fields }];
+      if (preselected) setPreselectUsed(true);
     }
     setPets(next);
-    setDraft(emptyDraft);
+    setDraft(null);
     setEditingPetId(null);
     setBreedOpen(false);
     setShowPetForm(false);
@@ -830,7 +848,7 @@ export function BookingCalendar({
               pets.length > 1 ? "mt-3" : "mt-6"
             )}
           >
-            {services.map((item) => {
+            {servicesFor(activePet.species).map((item) => {
               const chosen = activePet.services.includes(item.slug);
               const expanded = expandedService === item.slug;
               return (

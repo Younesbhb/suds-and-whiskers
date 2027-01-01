@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { serviceSlugs } from "@/content/business";
+import { serviceData, serviceSlugs } from "@/content/business";
 import {
   MAX_PETS,
   isBookable,
@@ -10,14 +10,20 @@ import {
   weightPattern,
 } from "@/lib/booking-rules";
 
-const petSchema = z.object({
-  species: z.enum(["dog", "cat"]),
-  name: z.string().trim().min(1).max(maxLengths.petName),
-  breed: z.string().trim().max(maxLengths.breed),
-  weight: z.string().trim().regex(weightPattern),
-  weightUnit: z.enum(["kg", "lb"]),
-  services: z.array(z.enum(serviceSlugs)).min(1).max(serviceSlugs.length),
-});
+const petSchema = z
+  .object({
+    species: z.enum(["dog", "cat"]),
+    name: z.string().trim().min(1).max(maxLengths.petName),
+    breed: z.string().trim().max(maxLengths.breed),
+    weight: z.string().trim().regex(weightPattern),
+    weightUnit: z.enum(["kg", "lb"]),
+    services: z.array(z.enum(serviceSlugs)).min(1).max(serviceSlugs.length),
+  })
+  .refine((pet) =>
+    pet.services.every((slug) =>
+      serviceData[slug].species.includes(pet.species)
+    )
+  );
 
 export const bookingSchema = z.object({
   customerName: z.string().trim().min(1).max(maxLengths.customerName),

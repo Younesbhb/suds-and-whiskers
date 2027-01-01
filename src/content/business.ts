@@ -1,3 +1,5 @@
+import type { Species } from "@/content/breeds";
+
 // Everything that is the same in both languages. The business is fictional:
 // 555-01xx numbers, .example domains and H0H 0H0 can't belong to anyone real.
 export const business = {
@@ -39,12 +41,28 @@ export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const serviceData: Record<
   ServiceSlug,
-  { image: string; priceFrom: number }
+  { image: string; priceFrom: number; species: readonly Species[] }
 > = {
-  "full-groom": { image: "/images/service-trim.jpg", priceFrom: 65 },
-  "bath-brush": { image: "/images/service-bath.jpg", priceFrom: 45 },
-  "cat-grooming": { image: "/images/service-cat.jpg", priceFrom: 70 },
-  "a-la-carte": { image: "/images/service-finishing.jpg", priceFrom: 12 },
+  "full-groom": {
+    image: "/images/service-trim.jpg",
+    priceFrom: 65,
+    species: ["dog"],
+  },
+  "bath-brush": {
+    image: "/images/service-bath.jpg",
+    priceFrom: 45,
+    species: ["dog"],
+  },
+  "cat-grooming": {
+    image: "/images/service-cat.jpg",
+    priceFrom: 70,
+    species: ["cat"],
+  },
+  "a-la-carte": {
+    image: "/images/service-finishing.jpg",
+    priceFrom: 12,
+    species: ["dog", "cat"],
+  },
 };
 
 export const priceRows = [
