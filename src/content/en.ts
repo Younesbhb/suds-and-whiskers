@@ -611,6 +611,7 @@ export const en = {
     doneText: "{day} ({period}), for {pets}.",
     backHome: "Back to home",
     seeAsOwner: "See it as the owner",
+    openingDemo: "Opening the demo…",
     seeAsOwnerHint:
       "Open the salon's private page, where you can accept or decline it.",
   },
@@ -643,6 +644,7 @@ export const en = {
     demoText:
       "Open the page as the owner, no password needed. You'll see sample requests and the ones you sent from this browser. Nobody else can see yours, except the site's author.",
     demoButton: "Try the demo",
+    openingDemo: "Opening the demo…",
     ownerTitle: "Owner",
     password: "Password",
     signIn: "Log in",
@@ -651,6 +653,7 @@ export const en = {
     tooManyTries: "Too many tries. Please wait a minute and try again.",
     loginFailed: "We couldn't log you in. Please try again in a moment.",
     signOut: "Log out",
+    signingOut: "Logging out…",
     backToSite: "Back to the site",
     demoBanner:
       "Demo mode: you only see sample requests and your own. Click anything, you can't break it.",

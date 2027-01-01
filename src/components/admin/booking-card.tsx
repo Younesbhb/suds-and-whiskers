@@ -1,6 +1,6 @@
 import { CalendarDays, Cat, Check, Dog, Phone, Undo2, X } from "lucide-react";
 import { setStatus } from "@/actions/admin";
-import { SubmitButton } from "@/components/admin/submit-button";
+import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { breedName } from "@/content/breeds";
 import { isoToDate } from "@/lib/booking-rules";

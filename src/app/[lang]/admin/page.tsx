@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/actions/admin";
 import { BookingCard } from "@/components/admin/booking-card";
-import { SubmitButton } from "@/components/admin/submit-button";
+import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { listBookings, statuses } from "@/lib/bookings";
 import { getLang } from "@/lib/i18n";
@@ -37,7 +37,7 @@ export default async function AdminPage({
           {t.title}
         </h1>
         <form action={signOut.bind(null, lang)}>
-          <SubmitButton variant="outline" pendingLabel={t.signOut}>
+          <SubmitButton variant="outline" pendingLabel={t.signingOut}>
             {t.signOut}
           </SubmitButton>
         </form>

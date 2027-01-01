@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signInDemo } from "@/actions/admin";
 import { OwnerLoginForm } from "@/components/admin/owner-login-form";
-import { SubmitButton } from "@/components/admin/submit-button";
+import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { getLang } from "@/lib/i18n";
 import { getSession } from "@/lib/session";
@@ -35,7 +35,7 @@ export default async function LoginPage({
           <SubmitButton
             variant="rose"
             size="lg"
-            pendingLabel={t.signingIn}
+            pendingLabel={t.openingDemo}
             className="w-full"
           >
             {t.demoButton}

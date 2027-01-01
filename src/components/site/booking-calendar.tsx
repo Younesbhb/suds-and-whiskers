@@ -26,9 +26,11 @@ import {
 } from "lucide-react";
 import { signInDemo } from "@/actions/admin";
 import { submitBooking } from "@/actions/book";
+import { SubmitButton } from "@/components/submit-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import type { Service } from "@/content";
 import type { Species } from "@/content/breeds";
@@ -388,9 +390,9 @@ export function BookingCalendar({
           ))}
         </ul>
         <form action={signInDemo.bind(null, lang)} className="mt-8">
-          <Button type="submit" variant="rose" size="lg">
+          <SubmitButton variant="rose" size="lg" pendingLabel={t.openingDemo}>
             {t.seeAsOwner} <ArrowRight />
-          </Button>
+          </SubmitButton>
           <p className="mx-auto mt-3 max-w-sm text-sm text-muted-foreground text-pretty">
             {t.seeAsOwnerHint}
           </p>
@@ -1201,7 +1203,8 @@ export function BookingCalendar({
             className="w-full"
             disabled={sending}
           >
-            <CalendarCheck /> {sending ? t.submitting : t.submit}
+            {sending ? <Spinner aria-hidden /> : <CalendarCheck />}
+            {sending ? t.submitting : t.submit}
           </Button>
           <p className="text-center text-sm text-muted-foreground text-pretty">
             {t.demoNotice}

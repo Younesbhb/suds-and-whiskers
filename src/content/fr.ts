@@ -621,6 +621,7 @@ export const fr: Content = {
     doneText: "{day} ({period}), pour {pets}.",
     backHome: "Retour à l'accueil",
     seeAsOwner: "Voir côté propriétaire",
+    openingDemo: "Ouverture de la démo…",
     seeAsOwnerHint:
       "Ouvrez la page privée du salon, où vous pouvez l'accepter ou la refuser.",
   },
@@ -653,6 +654,7 @@ export const fr: Content = {
     demoText:
       "Ouvrez la page comme la propriétaire, sans mot de passe. Vous verrez des exemples de demandes et celles envoyées depuis ce navigateur. Personne d'autre ne voit les vôtres, sauf l'auteur du site.",
     demoButton: "Essayer la démo",
+    openingDemo: "Ouverture de la démo…",
     ownerTitle: "Propriétaire",
     password: "Mot de passe",
     signIn: "Se connecter",
@@ -661,6 +663,7 @@ export const fr: Content = {
     tooManyTries: "Trop d'essais. Attendez une minute et réessayez.",
     loginFailed: "La connexion n'a pas fonctionné. Réessayez dans un instant.",
     signOut: "Se déconnecter",
+    signingOut: "Déconnexion…",
     backToSite: "Retour au site",
     demoBanner:
       "Mode démo : vous voyez seulement des exemples et vos propres demandes. Cliquez partout, vous ne pouvez rien briser.",
