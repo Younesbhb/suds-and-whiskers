@@ -64,11 +64,12 @@ export default async function AdminPage({
               scroll={false}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "flex h-11 items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold transition-colors",
+                "flex h-11 items-center justify-center gap-1 rounded-full text-sm font-semibold transition-colors sm:gap-1.5 sm:text-[15px]",
                 current ? "bg-plum text-paper" : "text-ink/75 hover:text-plum"
               )}
             >
-              {t.tabs[item]} <span className="tabular-nums">({count})</span>
+              {t.tabs[item]}{" "}
+              <span className="font-normal tabular-nums">{count}</span>
             </Link>
           );
         })}
