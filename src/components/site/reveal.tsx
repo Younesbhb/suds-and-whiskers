@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
-const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
+export const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 const DURATION = 0.8;
 const STAGGER = 0.1;
 const VIEWPORT = { once: true, margin: "0px 0px -15% 0px" };

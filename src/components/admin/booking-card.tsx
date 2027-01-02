@@ -38,7 +38,7 @@ export function BookingCard({
     : booking.notes;
 
   return (
-    <li className="rounded-2xl border border-border bg-card p-5 md:p-6">
+    <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
       {/* On phones, the name only shares its line with the short "Received". */}
       <div className="flex items-end justify-between gap-3">
         <h2 className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xl font-bold break-words">
@@ -76,7 +76,8 @@ export function BookingCard({
         <span>
           <span className="inline-block font-semibold first-letter:uppercase">{day}</span>
           {" · "}
-          {period.label} ({period.hint})
+          {period.label}{" "}
+          <span className="whitespace-nowrap">({period.hint})</span>
         </span>
       </p>
 
@@ -133,6 +134,6 @@ export function BookingCard({
           </form>
         )}
       </div>
-    </li>
+    </div>
   );
 }

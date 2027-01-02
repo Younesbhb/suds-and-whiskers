@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/actions/admin";
 import { BookingCard } from "@/components/admin/booking-card";
+import { RequestList } from "@/components/admin/request-list";
 import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { listBookings, statuses } from "@/lib/bookings";
@@ -72,17 +73,16 @@ export default async function AdminPage({
         })}
       </nav>
 
-      {shown.length > 0 ? (
-        <ul className="mt-6 space-y-4">
-          {shown.map((booking) => (
-            <BookingCard key={booking.id} lang={lang} booking={booking} />
-          ))}
-        </ul>
-      ) : (
-        <p className="py-16 text-center text-muted-foreground">
-          {t.empty[status]}
-        </p>
-      )}
+      <RequestList
+        key={status}
+        requests={shown.map((booking) => ({
+          id: booking.id,
+          card: <BookingCard lang={lang} booking={booking} />,
+        }))}
+        // Toward the tab the request moves to.
+        leaveTo={status === "pending" ? "right" : "left"}
+        empty={t.empty[status]}
+      />
     </>
   );
 }
