@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutSection } from "@/components/home/about-section";
 import { CtaSection } from "@/components/home/cta-section";
+import { DemoLine } from "@/components/home/demo-line";
 import { FaqSection } from "@/components/home/faq-section";
 import { GalleryPreview } from "@/components/home/gallery-preview";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -21,7 +22,8 @@ export async function generateMetadata({
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const lang = await getLang(params);
   return (
-    <>
+    <div className="[--demo-line:2.75rem]">
+      <DemoLine lang={lang} />
       <ScrollHero lang={lang} />
       <ServicesSection lang={lang} />
       <PricePreview lang={lang} />
@@ -32,6 +34,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FaqSection lang={lang} />
       <VisitSection lang={lang} />
       <CtaSection lang={lang} />
-    </>
+    </div>
   );
 }

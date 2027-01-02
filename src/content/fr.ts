@@ -307,6 +307,10 @@ export const fr: Content = {
   },
 
   home: {
+    demoLine: {
+      label: "Projet démo :",
+      link: "voir la page de la propriétaire",
+    },
     hero: {
       title: "Le toilettage en douceur\npour chiens et chats",
       subtitle: "Montréal · Ouvert le dimanche",

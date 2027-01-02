@@ -301,6 +301,10 @@ export const en = {
   },
 
   home: {
+    demoLine: {
+      label: "Demo project:",
+      link: "see the salon owner's page",
+    },
     hero: {
       title: "Gentle grooming\nfor dogs and cats",
       subtitle: "Montreal · Open on Sundays",

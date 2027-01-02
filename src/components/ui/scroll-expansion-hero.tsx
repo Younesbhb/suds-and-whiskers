@@ -386,10 +386,10 @@ const ScrollExpandMedia = ({
       // turned this block into a second scroll container.
       className="transition-colors duration-700 ease-in-out overflow-x-clip"
     >
-      <section className="relative flex flex-col items-center justify-start min-h-[calc(100dvh-4rem-76px)] md:min-h-[calc(100dvh-72px)]">
-        <div className="relative w-full flex flex-col items-center min-h-[calc(100dvh-4rem-76px)] md:min-h-[calc(100dvh-72px)]">
+      <section className="relative flex flex-col items-center justify-start min-h-[calc(100dvh-4rem-76px-var(--demo-line,0px))] md:min-h-[calc(100dvh-72px-var(--demo-line,0px))]">
+        <div className="relative w-full flex flex-col items-center min-h-[calc(100dvh-4rem-76px-var(--demo-line,0px))] md:min-h-[calc(100dvh-72px-var(--demo-line,0px))]">
           <motion.div
-            className="absolute inset-x-0 top-0 z-0 h-[calc(100dvh-4rem-76px)] md:h-[calc(100dvh-72px)]"
+            className="absolute inset-x-0 top-0 z-0 h-[calc(100dvh-4rem-76px-var(--demo-line,0px))] md:h-[calc(100dvh-72px-var(--demo-line,0px))]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 - scrollProgress }}
             transition={{ duration: 0.1 }}
@@ -406,14 +406,17 @@ const ScrollExpandMedia = ({
           </motion.div>
 
           <div className="container mx-auto flex flex-col items-center justify-start relative z-10">
-            <div className="flex flex-col items-center justify-center w-full relative h-[calc(100dvh-4rem-76px)] md:h-[calc(100dvh-72px)]">
+            <div className="flex flex-col items-center justify-center w-full relative h-[calc(100dvh-4rem-76px-var(--demo-line,0px))] md:h-[calc(100dvh-72px-var(--demo-line,0px))]">
               <div
-                className="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-none rounded-2xl w-[300px] h-[400px] md:w-[700px] md:h-[580px]"
+                className="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-none rounded-2xl w-[300px] h-[calc(400px-var(--demo-line,0px))] md:w-[700px] md:h-[calc(580px-var(--demo-line,0px))]"
                 style={{
                   width: scrollProgress === 0 ? undefined : `${mediaWidth}px`,
-                  height: scrollProgress === 0 ? undefined : `${mediaHeight}px`,
+                  height:
+                    scrollProgress === 0
+                      ? undefined
+                      : `calc(${mediaHeight}px - var(--demo-line, 0px))`,
                   maxWidth: "95vw",
-                  maxHeight: "80vh",
+                  maxHeight: "calc(80vh - var(--demo-line, 0px))",
                   boxShadow: "0px 0px 50px rgba(42, 26, 38, 0.3)",
                   backgroundColor: "#000",
                 }}
