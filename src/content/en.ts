@@ -550,6 +550,7 @@ export const en = {
     petsLead: "Add up to {max} pets.",
     editPet: "Edit {name}",
     removePet: "Remove {name}",
+    colon: ":",
     petName: "Name *",
     petNamePlaceholder: "Maya",
     petWeight: "Weight *",

@@ -556,6 +556,7 @@ export const fr: Content = {
     petsLead: "Ajoutez jusqu'à {max} animaux.",
     editPet: "Modifier {name}",
     removePet: "Retirer {name}",
+    colon: "\u00a0:",
     petName: "Son nom *",
     petNamePlaceholder: "Maya",
     petWeight: "Son poids *",
@@ -620,7 +621,7 @@ export const fr: Content = {
     doneTitle: "Demande envoyée !",
     doneText: "{day} ({period}), pour {pets}.",
     backHome: "Retour à l'accueil",
-    seeAsOwner: "Voir côté propriétaire",
+    seeAsOwner: "Voir en tant que propriétaire",
     openingDemo: "Ouverture de la démo…",
     seeAsOwnerHint:
       "Ouvrez la page privée du salon, où vous pouvez l'accepter ou la refuser.",

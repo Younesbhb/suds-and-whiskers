@@ -64,7 +64,7 @@ type PetDraft = {
 type Pet = PetDraft & { id: number; services: ServiceSlug[] };
 
 function petDetails(pet: Pet): string {
-  return [pet.breed, `${pet.weight} ${pet.weightUnit}`]
+  return [pet.breed, `${pet.weight}\u00a0${pet.weightUnit}`]
     .filter(Boolean)
     .join(", ");
 }
@@ -416,15 +416,21 @@ export function BookingCalendar({
         <ul className="mx-auto mt-5 inline-flex flex-col gap-1.5 text-left text-[15px]">
           {pets.map((pet) => (
             <li key={pet.id}>
-              <span className="font-semibold">{pet.name}</span>{" "}
-              <span className="text-muted-foreground">
-                · {serviceNames(pet)}
-              </span>
+              <span className="font-semibold">
+                {pet.name}
+                {t.colon}
+              </span>{" "}
+              <span className="text-muted-foreground">{serviceNames(pet)}</span>
             </li>
           ))}
         </ul>
         <form action={signInDemo.bind(null, lang)} className="mt-8">
-          <SubmitButton variant="rose" size="lg" pendingLabel={t.openingDemo}>
+          <SubmitButton
+            variant="rose"
+            size="lg"
+            className="w-full px-2 leading-tight whitespace-normal sm:w-auto sm:px-7"
+            pendingLabel={t.openingDemo}
+          >
             {t.seeAsOwner} <ArrowRight />
           </SubmitButton>
           <p className="mx-auto mt-3 max-w-sm text-sm text-muted-foreground text-pretty">
@@ -511,7 +517,7 @@ export function BookingCalendar({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">{pet.name}</span>
-                    <span className="block truncate text-sm text-muted-foreground">
+                    <span className="block break-words text-sm text-muted-foreground">
                       {petDetails(pet)}
                     </span>
                   </span>
@@ -709,7 +715,7 @@ export function BookingCalendar({
                 <Button
                   type="button"
                   size="lg"
-                  className="h-14 w-full sm:flex-1"
+                  className="w-full sm:flex-1"
                   disabled={!draftReady}
                   onClick={() => {
                     commitDraft();
@@ -731,7 +737,6 @@ export function BookingCalendar({
                     type="button"
                     variant="outline"
                     size="lg"
-                    className="h-14"
                     onClick={cancelEditing}
                   >
                     {t.cancel}
@@ -746,7 +751,7 @@ export function BookingCalendar({
               type="button"
               variant="outline"
               size="lg"
-              className="mt-5 h-14 w-full"
+              className="mt-5 w-full"
               onClick={() => {
                 setShowPetForm(true);
                 setPetFormAnimates(true);
@@ -1173,7 +1178,8 @@ export function BookingCalendar({
                 <li key={pet.id} className="text-[15px]">
                   <span className="font-semibold">{pet.name}</span>{" "}
                   <span className="text-muted-foreground">
-                    ({t[pet.species]}, {petDetails(pet)}) · {serviceNames(pet)}
+                    ({t[pet.species]}, {petDetails(pet)}){t.colon}{" "}
+                    {serviceNames(pet)}
                   </span>
                 </li>
               ))}
