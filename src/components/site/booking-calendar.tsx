@@ -485,7 +485,7 @@ function BookingForm({
         <h2 className="mt-5 text-2xl font-bold md:text-3xl">
           {t.doneTitle}
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-muted-foreground text-pretty">
+        <p className="mx-auto mt-3 max-w-md text-muted-foreground text-pretty first-letter:uppercase">
           {fill(t.doneText, {
             day: format.day(selectedDay.iso),
             period: periods[periodId].label.toLowerCase(),
@@ -1245,7 +1245,7 @@ function BookingForm({
         >
           <div className="rounded-2xl bg-mist/60 p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-bold">
+              <p className="font-bold first-letter:uppercase">
                 {format.day(selectedDay.iso)} · {periods[periodId].label} (
                 {periods[periodId].hint})
               </p>
@@ -1316,14 +1316,14 @@ function BookingForm({
             <Textarea
               id="notes"
               name="notes"
-              rows={3}
+              rows={2}
               value={contact.notes}
               onChange={(event) =>
                 setContact({ ...contact, notes: event.target.value })
               }
               maxLength={maxLengths.notes}
               placeholder={t.notesPlaceholder}
-              className="w-full rounded-xl px-4 py-3 text-base"
+              className="min-h-22 w-full rounded-xl px-4 py-3 text-base"
             />
           </div>
 
