@@ -3,9 +3,9 @@ import { setStatus } from "@/actions/admin";
 import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { breedName } from "@/content/breeds";
+import { sampleNotes } from "@/content/sample-bookings";
 import { isoToDate } from "@/lib/booking-rules";
 import type { Booking } from "@/lib/bookings";
-import { fill } from "@/lib/format";
 import { dateLocales, type Lang } from "@/lib/i18n";
 
 export function BookingCard({
@@ -33,29 +33,41 @@ export function BookingCard({
     .format(booking.createdAt)
     .replace(/\s/g, "\u00a0");
   const period = periods[booking.period];
+  const notes = booking.isSample
+    ? sampleNotes(booking.customerName, lang)
+    : booking.notes;
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 md:p-6">
-      <div className="flex items-start justify-between gap-3 sm:gap-6">
-        <div className="min-w-0">
-          <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold break-words">
-            {booking.customerName}
-            {booking.isSample && (
-              <span className="rounded-full bg-mist px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-plum">
-                {t.sample}
-              </span>
-            )}
-          </h2>
-          <a
-            href={`tel:${booking.phone.replace(/[^\d+]/g, "")}`}
-            className="-my-1.5 inline-flex min-h-11 items-center gap-2 font-semibold text-plum hover:underline"
-          >
-            <Phone className="size-4" aria-hidden />
-            {booking.phone}
-          </a>
-        </div>
-        <p className="w-min shrink-0 pt-1 text-right text-sm text-muted-foreground sm:w-auto">
-          {fill(t.received, { date: received })}
+      {/* On phones, the name only shares its line with the short "Received". */}
+      <div className="flex items-end justify-between gap-3">
+        <h2 className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xl font-bold break-words">
+          {booking.customerName}
+          {booking.isSample && (
+            <span className="rounded-full bg-mist px-2.5 py-0.5 font-sans text-xs font-semibold tracking-normal text-plum">
+              {t.sample}
+            </span>
+          )}
+        </h2>
+        <span
+          className="shrink-0 pb-1 text-sm text-muted-foreground"
+          aria-hidden
+        >
+          {t.received}
+          <span className="hidden sm:inline"> {received}</span>
+        </span>
+      </div>
+      <div className="flex items-start justify-between gap-3">
+        <a
+          href={`tel:${booking.phone.replace(/[^\d+]/g, "")}`}
+          className="-my-1.5 inline-flex min-h-11 min-w-0 items-center gap-2 font-semibold text-plum hover:underline"
+        >
+          <Phone className="size-4 shrink-0" aria-hidden />
+          {booking.phone}
+        </a>
+        <p className="-mt-1 shrink-0 text-sm text-muted-foreground sm:sr-only">
+          <span className="sr-only">{t.received} </span>
+          {received}
         </p>
       </div>
 
@@ -93,9 +105,9 @@ export function BookingCard({
         })}
       </ul>
 
-      {booking.notes && (
+      {notes && (
         <p className="mt-4 rounded-xl bg-mist/60 px-4 py-3 text-[15px] break-words whitespace-pre-line">
-          {booking.notes}
+          {notes}
         </p>
       )}
 

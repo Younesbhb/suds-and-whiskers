@@ -665,7 +665,7 @@ export const en = {
       declined: "No declined requests.",
     },
     sample: "Sample",
-    received: "Received {date}",
+    received: "Received",
     accept: "Accept",
     decline: "Decline",
     undo: "Move back to new",

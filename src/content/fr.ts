@@ -675,7 +675,7 @@ export const fr: Content = {
       declined: "Aucune demande refusée.",
     },
     sample: "Exemple",
-    received: "Reçue le {date}",
+    received: "Reçue le",
     accept: "Accepter",
     decline: "Refuser",
     undo: "Remettre dans les nouvelles",

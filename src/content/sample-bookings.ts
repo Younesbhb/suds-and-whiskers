@@ -69,3 +69,11 @@ export const sampleBookings: SampleBooking[] = [
     ],
   },
 ];
+
+// Samples are saved once per visitor, but their notes follow the page's language.
+export function sampleNotes(customerName: string, lang: Lang): string {
+  return (
+    sampleBookings.find((sample) => sample.customerName === customerName)
+      ?.notes[lang] ?? ""
+  );
+}
