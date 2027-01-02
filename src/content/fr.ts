@@ -581,7 +581,6 @@ export const fr: Content = {
     showDetails: "Voir les détails",
     hideDetails: "Masquer les détails",
     backToPets: "Modifier les animaux",
-    confirm: "Confirmer",
     confirmFor: "Confirmer pour {name}",
     nextPet: "Animal suivant",
 

@@ -574,7 +574,6 @@ export const en = {
     showDetails: "Show details",
     hideDetails: "Hide details",
     backToPets: "Edit pets",
-    confirm: "Confirm",
     confirmFor: "Confirm for {name}",
     nextPet: "Next pet",
 

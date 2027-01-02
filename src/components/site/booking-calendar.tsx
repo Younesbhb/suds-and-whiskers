@@ -952,15 +952,21 @@ export function BookingCalendar({
             </Button>
             {!activeConfirmed ? (
               <Button
+                variant="rose"
                 size="lg"
                 className="w-full sm:w-auto"
                 disabled={activePet.services.length === 0}
                 onClick={confirmActivePet}
               >
-                {pets.length > 1
-                  ? fill(t.confirmFor, { name: activePet.name })
-                  : t.confirm}{" "}
-                <Check />
+                {pets.length > 1 ? (
+                  <>
+                    {fill(t.confirmFor, { name: activePet.name })} <Check />
+                  </>
+                ) : (
+                  <>
+                    {t.continue} <CalendarCheck />
+                  </>
+                )}
               </Button>
             ) : allConfirmed ? (
               <Button
@@ -973,6 +979,7 @@ export function BookingCalendar({
               </Button>
             ) : (
               <Button
+                variant="rose"
                 size="lg"
                 className="w-full sm:w-auto"
                 onClick={() => {
