@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -37,6 +38,15 @@ import type { Species } from "@/content/breeds";
 import type { ServiceSlug } from "@/content/business";
 import type { Content } from "@/content/en";
 import {
+  clearBooking,
+  loadBooking,
+  saveBooking,
+  type Contact,
+  type Pet,
+  type PetDraft,
+  type SavedBooking,
+} from "@/lib/booking-draft";
+import {
   MAX_PETS,
   bookingDays,
   isoToDate,
@@ -50,18 +60,6 @@ import {
 import { fill, normalize } from "@/lib/format";
 import { dateLocales, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-type WeightUnit = "kg" | "lb";
-
-type PetDraft = {
-  species: Species;
-  name: string;
-  breed: string;
-  weight: string;
-  weightUnit: WeightUnit;
-};
-
-type Pet = PetDraft & { id: number; services: ServiceSlug[] };
 
 function petDetails(pet: Pet): string {
   return [pet.breed, `${pet.weight}\u00a0${pet.weightUnit}`]
@@ -102,51 +100,23 @@ const fieldClass = "h-11 w-full rounded-xl px-4 text-base";
 
 const subscribeNoop = () => () => {};
 
-export function BookingCalendar({
-  lang,
-  t,
-  periods,
-  services,
-  breeds: breedsBySpecies,
-}: {
+type BookingCalendarProps = {
   lang: Lang;
   t: Content["booking"];
   periods: Content["periods"];
   services: Service[];
   breeds: Record<Species, string[]>;
-}) {
-  const format = useMemo(() => getFormatters(lang), [lang]);
+};
 
-  const [step, setStep] = useState(0);
-  const [direction, setDirection] = useState<"forward" | "back" | null>(null);
-  const [pets, setPets] = useState<Pet[]>([]);
-  // Null until the visitor types or edits something.
-  const [startedDraft, setDraft] = useState<PetDraft | null>(null);
-  const [editingPetId, setEditingPetId] = useState<number | null>(null);
-  const [breedOpen, setBreedOpen] = useState(false);
-  const [showPetForm, setShowPetForm] = useState(true);
-  // The form is already open on load: its entrance animation only plays when the
-  // visitor reopens it, otherwise the page jumps.
-  const [petFormAnimates, setPetFormAnimates] = useState(false);
-  const [activePetId, setActivePetId] = useState<number | null>(null);
-  const [expandedService, setExpandedService] = useState<string | null>(null);
-  const [confirmedIds, setConfirmedIds] = useState<number[]>([]);
-  const [monthIso, setMonthIso] = useState<string | null>(null);
-  const [dayIso, setDayIso] = useState<string | null>(null);
-  const [periodId, setPeriodId] = useState<PeriodId | null>(null);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState<keyof typeof t.errors | null>(null);
-  const [sending, startSending] = useTransition();
-  // Once given to the first pet, the service from the address must not come back,
-  // even if the visitor empties the list of pets.
-  const [preselectUsed, setPreselectUsed] = useState(false);
-
+// The server can't see what this tab has saved: the page arrives with an empty
+// form, replaced right away if there is a booking to pick up again.
+export function BookingCalendar(props: BookingCalendarProps) {
+  const { lang } = props;
   const hydrated = useSyncExternalStore(
     subscribeNoop,
     () => true,
     () => false
   );
-
   // Service picked on another page (?service=…). Read straight from the address:
   // the server doesn't know it when it builds this page ahead of time.
   const urlSlug = useSyncExternalStore(
@@ -154,9 +124,79 @@ export function BookingCalendar({
     () => new URLSearchParams(window.location.search).get("service"),
     () => null
   );
+  const saved = useMemo(
+    () => (hydrated ? loadBooking(lang, urlSlug) : null),
+    [hydrated, lang, urlSlug]
+  );
+  return (
+    <BookingForm
+      key={saved ? "saved" : "new"}
+      {...props}
+      hydrated={hydrated}
+      linkedService={urlSlug ?? saved?.linkedService ?? null}
+      saved={saved}
+    />
+  );
+}
+
+function BookingForm({
+  lang,
+  t,
+  periods,
+  services,
+  breeds: breedsBySpecies,
+  hydrated,
+  linkedService,
+  saved,
+}: BookingCalendarProps & {
+  hydrated: boolean;
+  linkedService: string | null;
+  saved: SavedBooking | null;
+}) {
+  const format = useMemo(() => getFormatters(lang), [lang]);
+
+  const [step, setStep] = useState(saved?.step ?? 0);
+  const [direction, setDirection] = useState<"forward" | "back" | null>(null);
+  const [pets, setPets] = useState<Pet[]>(saved?.pets ?? []);
+  // Null until the visitor types or edits something.
+  const [startedDraft, setDraft] = useState<PetDraft | null>(
+    saved?.petDraft ?? null
+  );
+  const [editingPetId, setEditingPetId] = useState<number | null>(
+    saved?.editingPetId ?? null
+  );
+  const [breedOpen, setBreedOpen] = useState(false);
+  const [showPetForm, setShowPetForm] = useState(saved?.showPetForm ?? true);
+  // The form is already open on load: its entrance animation only plays when the
+  // visitor reopens it, otherwise the page jumps.
+  const [petFormAnimates, setPetFormAnimates] = useState(false);
+  const [activePetId, setActivePetId] = useState<number | null>(
+    saved?.activePetId ?? null
+  );
+  const [expandedService, setExpandedService] = useState<string | null>(null);
+  const [confirmedIds, setConfirmedIds] = useState<number[]>(
+    saved?.confirmedIds ?? []
+  );
+  const [monthIso, setMonthIso] = useState<string | null>(null);
+  const [dayIso, setDayIso] = useState<string | null>(saved?.dayIso ?? null);
+  const [periodId, setPeriodId] = useState<PeriodId | null>(
+    saved?.periodId ?? null
+  );
+  const [contact, setContact] = useState<Contact>(
+    saved?.contact ?? { name: "", phone: "", notes: "" }
+  );
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<keyof typeof t.errors | null>(null);
+  const [sending, startSending] = useTransition();
+  // Once given to the first pet, the service from the address must not come back,
+  // even if the visitor empties the list of pets.
+  const [preselectUsed, setPreselectUsed] = useState(
+    saved?.preselectUsed ?? false
+  );
+
   const preselected = preselectUsed
     ? undefined
-    : services.find((item) => item.slug === urlSlug);
+    : services.find((item) => item.slug === linkedService);
   const draft: PetDraft = startedDraft ?? {
     species: preselected?.species[0] ?? "dog",
     name: "",
@@ -173,6 +213,45 @@ export function BookingCalendar({
   const effectiveDayIso =
     dayIso ?? days?.find((day) => !day.closed)?.iso ?? null;
   const selectedDay = days?.find((day) => day.iso === effectiveDayIso);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (submitted || (pets.length === 0 && !startedDraft)) {
+      clearBooking();
+      return;
+    }
+    saveBooking({
+      step,
+      pets,
+      petDraft: startedDraft,
+      editingPetId,
+      showPetForm,
+      activePetId,
+      confirmedIds,
+      // Past the day step, a day left on its default counts as chosen.
+      dayIso: step > 2 ? effectiveDayIso : dayIso,
+      periodId,
+      contact,
+      linkedService,
+      preselectUsed,
+    });
+  }, [
+    hydrated,
+    submitted,
+    step,
+    pets,
+    startedDraft,
+    editingPetId,
+    showPetForm,
+    activePetId,
+    confirmedIds,
+    effectiveDayIso,
+    dayIso,
+    periodId,
+    contact,
+    linkedService,
+    preselectUsed,
+  ]);
 
   const activePet = pets.find((pet) => pet.id === activePetId) ?? pets[0];
   const allConfirmed =
@@ -1200,6 +1279,10 @@ export function BookingCalendar({
                 id="name"
                 name="name"
                 required
+                value={contact.name}
+                onChange={(event) =>
+                  setContact({ ...contact, name: event.target.value })
+                }
                 maxLength={maxLengths.customerName}
                 autoComplete="name"
                 placeholder={t.yourNamePlaceholder}
@@ -1213,6 +1296,10 @@ export function BookingCalendar({
                 name="phone"
                 type="tel"
                 required
+                value={contact.phone}
+                onChange={(event) =>
+                  setContact({ ...contact, phone: event.target.value })
+                }
                 pattern={phonePattern}
                 title={t.phonePlaceholder}
                 autoComplete="tel"
@@ -1230,6 +1317,10 @@ export function BookingCalendar({
               id="notes"
               name="notes"
               rows={3}
+              value={contact.notes}
+              onChange={(event) =>
+                setContact({ ...contact, notes: event.target.value })
+              }
               maxLength={maxLengths.notes}
               placeholder={t.notesPlaceholder}
               className="w-full rounded-xl px-4 py-3 text-base"
