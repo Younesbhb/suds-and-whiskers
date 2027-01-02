@@ -7,6 +7,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { getContent } from "@/content";
 import { getLang } from "@/lib/i18n";
 import { getSession } from "@/lib/session";
+import groomer from "../../../../../public/images/groomer.jpg";
 
 export async function generateMetadata({
   params,
@@ -23,9 +24,10 @@ export default async function LoginPage({
   return (
     <div className="mx-auto grid max-w-md gap-6 lg:max-w-none lg:grid-cols-2 lg:gap-14">
       {/* Hidden on narrow phones, where it would push the demo button off screen. */}
-      <div className="relative hidden h-32 overflow-hidden rounded-2xl bg-mist animate-in fade-in duration-700 motion-reduce:animate-none min-[380px]:block sm:h-48 lg:h-full">
+      <div className="relative hidden h-32 overflow-hidden rounded-2xl bg-mist min-[380px]:block sm:h-48 lg:h-full">
         <Image
-          src="/images/groomer.jpg"
+          src={groomer}
+          placeholder="blur"
           alt={home.about.photoAlt}
           fill
           sizes="(min-width: 1024px) 50rem, 28rem"
@@ -34,7 +36,7 @@ export default async function LoginPage({
         />
       </div>
 
-      <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
+      <div>
         <h1 className="text-3xl font-bold leading-[1.1] text-balance md:text-4xl">
           {t.loginTitle}
         </h1>

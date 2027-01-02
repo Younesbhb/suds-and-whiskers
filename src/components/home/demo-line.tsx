@@ -8,7 +8,7 @@ export function DemoLine({ lang }: { lang: Lang }) {
   return (
     // Above the video, which grows past the top of its section on phones.
     <Link
-      href={`/${lang}/admin`}
+      href={`/${lang}/admin/login`}
       className="group relative z-20 flex h-(--demo-line) items-center justify-center gap-1.5 bg-plum px-5 text-center text-sm leading-tight text-paper focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-paper"
     >
       <span>

@@ -61,6 +61,7 @@ export default async function AdminPage({
             <Link
               key={item}
               href={`/${lang}/admin?status=${item}`}
+              scroll={false}
               aria-current={current ? "page" : undefined}
               className={cn(
                 "flex h-11 items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold transition-colors",

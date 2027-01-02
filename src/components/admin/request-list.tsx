@@ -22,20 +22,10 @@ export function RequestList({
           the page scroll sideways. */}
       <ul className="relative -mx-5 mt-6 flex flex-col gap-4 overflow-x-clip px-5 md:-mx-8 md:px-8">
         <AnimatePresence mode="popLayout">
-          {requests.map(({ id, card }, index) => (
+          {requests.map(({ id, card }) => (
             <motion.li
               key={id}
               layout="position"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                transition: {
-                  duration: 0.6,
-                  ease: EASE,
-                  delay: Math.min(index, 5) * 0.1,
-                },
-              }}
               exit={{
                 opacity: 0,
                 x: leaveTo === "right" ? 64 : -64,
@@ -47,16 +37,19 @@ export function RequestList({
           ))}
         </AnimatePresence>
       </ul>
-      {requests.length === 0 && (
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-          className="py-16 text-center text-muted-foreground"
-        >
-          {empty}
-        </motion.p>
-      )}
+      {/* Only fades in after the last card has left, not when the tab opens. */}
+      <AnimatePresence initial={false}>
+        {requests.length === 0 && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="py-16 text-center text-muted-foreground"
+          >
+            {empty}
+          </motion.p>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

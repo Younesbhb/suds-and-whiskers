@@ -23,7 +23,7 @@ export function Footer({ lang }: { lang: Lang }) {
     { href: pageHref(lang, "book"), label: actions.bookOnline },
     { href: pageHref(lang, "dog"), label: t.dog },
     { href: pageHref(lang, "cat"), label: t.cat },
-    { href: `/${lang}/admin`, label: t.owner },
+    { href: `/${lang}/admin/login`, label: t.owner },
   ];
 
   return (
