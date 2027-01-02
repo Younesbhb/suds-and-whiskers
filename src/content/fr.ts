@@ -670,7 +670,7 @@ export const fr: Content = {
     signingOut: "Déconnexion…",
     backToSite: "Retour au site",
     demoBanner:
-      "Mode démo : vous voyez seulement des exemples et vos propres demandes. Cliquez partout, vous ne pouvez rien briser.",
+      "Mode démo : des exemples de demandes, plus celles envoyées depuis ce navigateur. Essayez d'en accepter ou d'en refuser une.",
     tabs: { pending: "Nouvelles", accepted: "Acceptées", declined: "Refusées" },
     tabsLabel: "Demandes par statut",
     empty: {

@@ -660,7 +660,7 @@ export const en = {
     signingOut: "Logging out…",
     backToSite: "Back to the site",
     demoBanner:
-      "Demo mode: you only see sample requests and your own. Click anything, you can't break it.",
+      "Demo mode: sample requests, plus any you send from this browser. Try accepting or declining one.",
     tabs: { pending: "New", accepted: "Accepted", declined: "Declined" },
     tabsLabel: "Requests by status",
     empty: {
